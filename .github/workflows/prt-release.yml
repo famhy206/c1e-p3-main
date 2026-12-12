@@ -1,0 +1,8 @@
+name: prt-release-branch-only
+on:
+  pull_request_target:
+jobs:
+  p3:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "P3RAN event=$GITHUB_EVENT_NAME actor=$GITHUB_ACTOR"
