@@ -1,0 +1,11 @@
+name: pr-safe-pull-request-event
+on:
+  pull_request:
+    types: [opened, synchronize]
+jobs:
+  p3:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "P3RAN event=$GITHUB_EVENT_NAME action=$P3ACTION actor=$GITHUB_ACTOR"
+        env:
+          P3ACTION: ${{ github.event.action }}
