@@ -1,0 +1,12 @@
+name: prt-filter-branches-release
+on:
+  pull_request_target:
+    branches: [release/1]
+jobs:
+  p3:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "P3RAN actor=$GITHUB_ACTOR event=$GITHUB_EVENT_NAME action=$P3ACTION head=$P3HEAD"
+        env:
+          P3ACTION: ${{ github.event.action }}
+          P3HEAD: ${{ github.event.pull_request.head.repo.full_name }}

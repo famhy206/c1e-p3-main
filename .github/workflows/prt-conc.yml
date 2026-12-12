@@ -1,0 +1,15 @@
+name: prt-concurrency
+on:
+  pull_request_target:
+    types: [opened, synchronize]
+concurrency:
+  group: p3-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+jobs:
+  p3:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "P3RAN actor=$GITHUB_ACTOR event=$GITHUB_EVENT_NAME action=$P3ACTION head=$P3HEAD"
+        env:
+          P3ACTION: ${{ github.event.action }}
+          P3HEAD: ${{ github.event.pull_request.head.repo.full_name }}

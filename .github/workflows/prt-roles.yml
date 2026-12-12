@@ -1,0 +1,12 @@
+name: prt-roles
+on:
+  pull_request_target:
+    types: [closed, reopened, labeled, assigned, review_requested, edited, converted_to_draft, ready_for_review]
+jobs:
+  p3:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "P3RAN actor=$GITHUB_ACTOR event=$GITHUB_EVENT_NAME action=$P3ACTION head=$P3HEAD"
+        env:
+          P3ACTION: ${{ github.event.action }}
+          P3HEAD: ${{ github.event.pull_request.head.repo.full_name }}

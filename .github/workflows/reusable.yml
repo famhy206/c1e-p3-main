@@ -1,0 +1,8 @@
+name: reusable
+on:
+  workflow_call:
+jobs:
+  rep3:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "P3RAN reusable job actor=$GITHUB_ACTOR event=$GITHUB_EVENT_NAME"
