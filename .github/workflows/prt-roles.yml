@@ -1,4 +1,4 @@
 name: prt-roles
 on:
   pull_request_target:
-    types: [closed, reopened, labeled, assigned, review_requested, edited, converted_to_draft, ready_for_review, unassigned]
+    types: [closed, reopened, labeled, assigned, review_requested, edited, converted_to_draft, ready_for_review, locked, unlocked]
