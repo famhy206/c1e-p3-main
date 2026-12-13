@@ -15,4 +15,3 @@ jobs:
         env:
           P3ACTION: ${{ github.event.action }}
           P3HEAD: ${{ github.event.pull_request.head.repo.full_name }}
-# p3 heal (byte-preserving comment)
